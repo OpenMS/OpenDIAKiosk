@@ -20,7 +20,8 @@
         "matomo": {
             "enabled": true,
             "url": "https://cdn.matomo.cloud/openms.matomo.cloud",
-            "tag": "yDGK8bfY"
+            "tag": "yDGK8bfY",
+            "track_downloads": true
         }
     },
     "contributors": {
@@ -54,7 +55,9 @@
         "max_file_gb": 50,
         "max_workspace_gb": 200,
         "chunk_mb": 32,
-        "workflows": {"topp-workflow": "src.Workflow:Workflow"}
+        "workflows": {
+            "topp-workflow": "src.Workflow:Workflow"
+        }
     },
     "max_threads": {
         "local": "auto",
@@ -65,5 +68,11 @@
         "max_download_gb_online": 50,
         "allowed_hosts": [],
         "parallel_downloads": 4
-    }
+    },
+    "preload": [
+        "polars",
+        "pandas",
+        "pyopenms",
+        "openms_insight"
+    ]
 }

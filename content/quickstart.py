@@ -64,7 +64,7 @@ def render_desktop_download_box() -> None:
     )
 
 
-page_setup(page="main")
+page_setup(page="main", captcha=False)
 
 st.markdown("# OpenDIAKiosk")
 
