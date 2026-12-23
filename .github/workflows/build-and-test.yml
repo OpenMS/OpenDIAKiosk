@@ -431,7 +431,7 @@ jobs:
           # Filter out Traefik IngressRoute (kind cluster uses nginx) and force imagePullPolicy=Never
           kubectl kustomize k8s/overlays/prod/ | \
             yq 'select(.kind != "IngressRoute")' | \
-            sed 's|imagePullPolicy: IfNotPresent|imagePullPolicy: Never|g' | \
+            sed -E 's|imagePullPolicy: (IfNotPresent\|Always)|imagePullPolicy: Never|g' | \
             sed -E -e 's#storageClassName: (openms-manila-nfs|openms-juicefs-s3)#storageClassName: standard#g' -e 's|ReadWriteMany|ReadWriteOnce|g' > /tmp/manifests.yaml
           # The shared namespace is managed by the streamlit-template's
           # deployment, not by this app's manifests, so create it here.
@@ -549,7 +549,7 @@ jobs:
       - name: Deploy with Kustomize (full manifests, no filter)
         run: |
           kubectl kustomize k8s/overlays/prod/ | \
-            sed 's|imagePullPolicy: IfNotPresent|imagePullPolicy: Never|g' | \
+            sed -E 's|imagePullPolicy: (IfNotPresent\|Always)|imagePullPolicy: Never|g' | \
             sed -E -e 's#storageClassName: (openms-manila-nfs|openms-juicefs-s3)#storageClassName: standard#g' -e 's|ReadWriteMany|ReadWriteOnce|g' > /tmp/manifests.yaml
           # The shared namespace is managed by the streamlit-template's
           # deployment, not by this app's manifests, so create it here.
