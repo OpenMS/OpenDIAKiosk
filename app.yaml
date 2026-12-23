@@ -106,8 +106,9 @@ deploy:
     name: OpenDIAKiosk
     topp_tools: [OpenSwathWorkflow, OpenSwathAssayGenerator, OpenSwathDecoyGenerator]
     # OpenSwath fixes not yet in a release, built from source on all three
-    # platforms (once per commit, then cached)
-    openms: "singjc/OpenMS@4e1f34d7bbd37d1dab2a4dc948c72cffb892bf4e"
+    # platforms (once per commit, then cached), the same branch the
+    # Dockerfiles build
+    openms: "singjc/OpenMS@for/opendiakiosk"
     e2e_scenarios: [tests/e2e/electron-workflows.js]
   online_deployment: false
 
