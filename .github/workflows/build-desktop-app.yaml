@@ -111,7 +111,7 @@ jobs:
       # OpenSwath fixes not yet in a release, built from source on all three
       # platforms (once per commit, then cached). On Windows against this
       # OpenMS/contrib release, since this source has no vcpkg presets.
-      openms: ${{ inputs.openms || 'singjc/OpenMS@4e1f34d7bbd37d1dab2a4dc948c72cffb892bf4e' }}
+      openms: ${{ inputs.openms || 'singjc/OpenMS@for/opendiakiosk' }}
       windows-contrib: "2026-03-25-183345"
 
   # One job for all three platforms: the same steps stage OpenMS, Python and
