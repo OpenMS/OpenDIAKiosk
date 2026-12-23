@@ -101,6 +101,14 @@ deploy:
   docker_compose: true
   desktop:
   - windows
+  # The desktop app's values (build-desktop-app.yaml reads them)
+  desktop_app:
+    name: OpenDIAKiosk
+    topp_tools: [OpenSwathWorkflow, OpenSwathAssayGenerator, OpenSwathDecoyGenerator]
+    # OpenSwath fixes not yet in a release, built from source on all three
+    # platforms (once per commit, then cached)
+    openms: "singjc/OpenMS@4e1f34d7bbd37d1dab2a4dc948c72cffb892bf4e"
+    e2e_scenarios: [tests/e2e/electron-workflows.js]
   online_deployment: false
 
 # Optional CI checks, all on by default. An app with few CI minutes turns off
@@ -108,6 +116,7 @@ deploy:
 # ci:
 #   kind_tests: false             # kind deployments behind nginx and Traefik
 #   apptainer: false              # Apptainer test and SIF
+#   pr_images_always: false       # build images on a PR only when an image file changes
 #   example_workflow_tests: false # workflow-tests.yml (template example)
 #   openms_release: false         # PRs for new OpenMS releases
 #   contributors: false           # weekly contributor-list refresh PRs
@@ -143,5 +152,11 @@ sync:
   - src/workflow/PyProphet.py
   - src/workflow/UniProtFastaManager.py
   - conda-requirements.txt
+  # OpenDIAKiosk's own pins (numpy 1.26, pyopenms 3.5) and its DIA packages
+  - requirements.txt
   - contributors.json
   - dependency-licenses.json
+  # Template tests of its newer example workflow, which OpenDIAKiosk's
+  # src/Workflow.py and content/topp_workflow_parameter.py predate
+  - tests/test_guide.py
+  - tests/test_workflow_import.py
